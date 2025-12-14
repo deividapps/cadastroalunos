@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestão de Alunos</title>
+
+    <style>
+      html {
+        box-sizing: border-box;
+        height: 100svh;
+      }
+      body {
+        background-color: #f8f9fa;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .container {
+        max-width: 1140px;
+        margin: auto;
+      }
+
+      .my-4 {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .mb-4 {
+        margin-bottom: 1.5rem;
+      }
+
+      .mb-3 {
+        margin-bottom: 1rem;
+      }
+
+      .mb-2 {
+        margin-bottom: 0.5rem;
+      }
+
+      .row {
+        display: flex;
+        gap: 20px;
+      }
+
+      .col-md-4 {
+        width: 33.3333%;
+      }
+
+      .col-md-8 {
+        width: 66.6666%;
+      }
+
+      .card {
+        background-color: #fff;
+        border-radius: 6px;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      }
+
+      .card-body {
+        padding: 1rem;
+      }
+
+      .form-label {
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+        display: block;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.375rem;
+        box-sizing: border-box;
+      }
+
+      .btn {
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-size: 0.875rem;
+      }
+      .btn-editar {
+        background-color: #ffffff;
+        color: #252525;
+        border: 1px solid #252525;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px 8px;
+        width: 100%;
+      }
+
+      .btn-salvar {
+        background-color: #0d6efd;
+        color: #fff;
+        border: 1px solid #0d6efd;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+
+      .btn-cancelar {
+        background-color: #6c757d;
+        color: #fff;
+        border: 1px solid #6c757d;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+
+      .btn-recarregar {
+        background-color: transparent;
+        color: #0d6efd;
+        border: 1px solid #0d6efd;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px;
+      }
+
+      .btn-excluir {
+        background-color: transparent;
+        color: #dc3545;
+        margin-top: 5px;
+        border: 1px solid #dc3545;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px 8px;
+        width: 100%;
+      }
+
+      .btn-excluir-tudo {
+        background-color: #dc3545;
+        color: #fff;
+        margin-top: 8px;
+        border: 1px solid #dc3545;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px;
+      }
+
+      .btn-secondary {
+        background-color: #6c757d;
+        color: #fff;
+      }
+
+      .btn-outline-primary {
+        background-color: transparent;
+        border: 1px solid #0d6efd;
+        color: #0d6efd;
+      }
+
+      .btn-outline-secondary {
+        background-color: transparent;
+        border: 1px solid #6c757d;
+        color: #6c757d;
+      }
+
+      .btn-outline-danger {
+        background-color: transparent;
+        border: 1px solid #dc3545;
+        color: #dc3545;
+      }
+
+      .btn-sm {
+        font-size: 0.95rem;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .d-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .table th,
+      .table td {
+        border: 1px solid #dee2e6;
+        padding: 0.5rem;
+        text-align: left;
+      }
+
+      .table-striped tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      .d-none {
+        display: none;
+      }
+
+      .btn-salvar:hover {
+        background-color: #2a5ea7;
+        border-color: #7cb1ff;
+      }
+
+      .btn-cancelar:hover {
+        background-color: #5c636a;
+        border-color: #565e64;
+      }
+
+      .btn-recarregar:hover {
+        background-color: #e7f1ff;
+        border-color: #0d6efd;
+      }
+
+      .btn-excluir:hover {
+        border-color: #ff0000;
+      }
+
+      .btn-excluir-tudo:hover {
+        background-color: #dd0117;
+        border-color: #ff0000;
+      }
+    </style>
+  </head>
+
+  <body class="bg-light">
+    <div class="container my-4">
+      <h3 class="mb-4">Gestão de Alunos</h3>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 id="formTitle">Cadastrar Aluno</h5>
+
+              <form id="alunoForm">
+                <input type="hidden" id="alunoId" />
+
+                <div class="mb-2">
+                  <label class="form-label">Nome *</label>
+                  <input type="text" id="nome" class="form-control" required />
+                </div>
+
+                <div class="mb-2">
+                  <label class="form-label">E-mail *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <div class="mb-2">
+                  <label class="form-label">Curso</label>
+                  <input type="text" id="curso" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Matrícula *</label>
+                  <input
+                    type="text"
+                    id="matricula"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn-salvar">Salvar</button>
+                <button type="button" id="cancelar" class="btn-cancelar d-none">
+                  Cancelar
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-body">
+              <div class="d-flex mb-2">
+                <h5>Lista de Alunos</h5>
+                <button
+                  class="btn-recarregar btn-sm"
+                  onclick="carregarAlunos()"
+                >
+                  Recarregar
+                </button>
+              </div>
+
+              <input
+                type="text"
+                id="busca"
+                class="form-control mb-2"
+                placeholder="Buscar por nome, curso ou matrícula"
+              />
+
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Curso</th>
+                    <th>Matrícula</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaAlunos"></tbody>
+              </table>
+
+              <button class="btn-excluir-tudo btn-sm" onclick="excluirTodos()">
+                Excluir Tudo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_URL =
+        "https://693ef6ba12c964ee6b6ed2cc.mockapi.io/alunos/alunos";
+
+      let alunos = [];
+
+      async function carregarAlunos() {
+        const res = await fetch(API_URL);
+        alunos = await res.json();
+        renderizarTabela(alunos);
+      }
+
+      function renderizarTabela(lista) {
+        const tbody = document.getElementById("tabelaAlunos");
+        tbody.innerHTML = "";
+
+        lista.forEach((aluno) => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${aluno.nome}</td>
+              <td>${aluno.email}</td>
+              <td>${aluno.curso || ""}</td>
+              <td>${aluno.matricula}</td>
+              <td>
+                <button class="btn-editar" onclick="editarAluno('${
+                  aluno.id
+                }')">✏️ Editar</button>
+                <button class="btn-excluir" onclick="excluirAluno('${
+                  aluno.id
+                }')">🗑️ Excluir</button>
+              </td>
+            </tr>`;
+        });
+      }
+
+      const form = document.getElementById("alunoForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const id = document.getElementById("alunoId").value;
+
+        const aluno = {
+          nome: nome.value,
+          email: email.value,
+          curso: curso.value,
+          matricula: matricula.value,
+        };
+
+        if (id) {
+          await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(aluno),
+          });
+          alert("Aluno atualizado com sucesso");
+        } else {
+          await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(aluno),
+          });
+          alert("Aluno cadastrado com sucesso");
+        }
+
+        form.reset();
+        resetForm();
+        carregarAlunos();
+      });
+
+      function editarAluno(id) {
+        const aluno = alunos.find((a) => a.id === id);
+
+        alunoId.value = aluno.id;
+        nome.value = aluno.nome;
+        email.value = aluno.email;
+        curso.value = aluno.curso;
+        matricula.value = aluno.matricula;
+
+        formTitle.innerText = "Editar Aluno";
+        cancelar.classList.remove("d-none");
+      }
+
+      function resetForm() {
+        alunoId.value = "";
+        formTitle.innerText = "Cadastrar Aluno";
+        cancelar.classList.add("d-none");
+      }
+
+      cancelar.addEventListener("click", () => {
+        form.reset();
+        resetForm();
+      });
+
+      async function excluirAluno(id) {
+        if (confirm("Deseja realmente excluir este aluno?")) {
+          await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+          alert("Aluno excluído com sucesso");
+          carregarAlunos();
+        }
+      }
+
+      async function excluirTodos() {
+        if (confirm("Deseja realmente excluir todos os alunos?")) {
+          for (const aluno of alunos) {
+            await fetch(`${API_URL}/${aluno.id}`, { method: "DELETE" });
+          }
+          alert("Todos os alunos foram excluídos com sucesso");
+          carregarAlunos();
+        }
+      }
+
+      document.getElementById("busca").addEventListener("input", (e) => {
+        const termo = e.target.value.toLowerCase();
+        const filtrados = alunos.filter(
+          (a) =>
+            a.nome.toLowerCase().includes(termo) ||
+            a.curso?.toLowerCase().includes(termo) ||
+            a.matricula.includes(termo)
+        );
+        renderizarTabela(filtrados);
+      });
+
+      carregarAlunos();
+    </script>
+  </body>
+</html>
