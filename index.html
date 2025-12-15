@@ -57,6 +57,7 @@
 
       .card-body {
         padding: 1rem;
+        overflow-x: auto;
       }
 
       .form-label {
@@ -175,6 +176,9 @@
       .table {
         width: 100%;
         border-collapse: collapse;
+        table-layout: auto;
+        min-width: 100%;
+        word-break: break-word;
       }
 
       .table th,
@@ -182,6 +186,10 @@
         border: 1px solid #dee2e6;
         padding: 0.5rem;
         text-align: left;
+        max-width: 220px;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        white-space: pre-line;
       }
 
       .table-striped tbody tr:nth-child(even) {
